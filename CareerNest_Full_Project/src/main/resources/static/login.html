@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Log in | CareerNest
+  </title>
+  <style>
+   :root {
+  --bg: #f6f7fb;
+  --panel: #fff;
+  --text: #172033;
+  --muted: #697386;
+  --line: #e7eaf1;
+  --brand: #6657e8;
+  --brand2: #8d63f6;
+  --soft: #efedff;
+  --green: #16845b;
+  --greenbg: #e7f8ef;
+  --amber: #a76708;
+  --amberbg: #fff4dc;
+  --red: #c33d4b;
+  --redbg: #fff0f1;
+  --shadow: 0 12px 32px rgba(27,35,68,.06);
+  --radius: 18px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,input,select,textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+.wrap {
+  width: min(1180px,calc(100% - 32px));
+  margin: auto;
+}
+.topbar {
+  height: 72px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.logo {
+  font-weight: 850;
+  font-size: 23px;
+  letter-spacing: -.8px;
+}
+.logo span {
+  color: var(--brand);
+}
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  color: #596276;
+  font-size: 14px;
+}
+.navright {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn {
+  border: 0;
+  border-radius: 11px;
+  padding: 11px 15px;
+  font-weight: 750;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: .18s;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.primary {
+  background: linear-gradient(135deg,var(--brand),var(--brand2));
+  color: #fff;
+  box-shadow: 0 8px 18px #6657e81f;
+}
+.secondary {
+  background: var(--soft);
+  color: var(--brand);
+}
+.outline {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.danger {
+  background: var(--redbg);
+  color: var(--red);
+}
+.ghost {
+  background: transparent;
+  color: var(--muted);
+}
+.small {
+  padding: 8px 10px;
+  font-size: 12px;
+  border-radius: 9px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.muted {
+  color: var(--muted);
+}
+.eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 850;
+  color: var(--brand);
+}
+h1,h2,h3,p {
+  margin-top: 0;
+}
+h1 {
+  font-size: clamp(32px,4vw,53px);
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+  margin-bottom: 17px;
+}
+h2 {
+  font-size: 25px;
+  letter-spacing: -.7px;
+  margin-bottom: 8px;
+}
+h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+.section {
+  padding: 42px 0;
+}
+.sectionhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.sectionhead p {
+  margin: 0;
+  color: var(--muted);
+}
+.grid {
+  display: grid;
+  gap: 18px;
+}
+.grid3 {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.grid2 {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.field {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.field label {
+  font-size: 12px;
+  font-weight: 750;
+  color: #465066;
+}
+.field input,.field select,.field textarea {
+  width: 100%;
+  border: 1px solid #dfe3ed;
+  background: #fff;
+  border-radius: 11px;
+  padding: 12px 13px;
+  outline: none;
+  color: var(--text);
+}
+.field input:focus,.field select:focus,.field textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px #6657e81a;
+}
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+.green {
+  background: var(--greenbg);
+  color: var(--green);
+}
+.amber {
+  background: var(--amberbg);
+  color: var(--amber);
+}
+.red {
+  background: var(--redbg);
+  color: var(--red);
+}
+.purple {
+  background: var(--soft);
+  color: var(--brand);
+}
+.gray {
+  background: #f0f2f6;
+  color: #667085;
+}
+.iconbox {
+  height: 43px;
+  width: 43px;
+  border-radius: 13px;
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+  color: var(--brand);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.stat {
+  padding: 19px;
+}
+.stat .num {
+  font-size: 29px;
+  font-weight: 850;
+  letter-spacing: -1px;
+  margin: 9px 0 3px;
+}
+.stat .label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.sidebarlayout {
+  display: grid;
+  grid-template-columns: 225px minmax(0,1fr);
+  gap: 23px;
+  padding: 27px 0 48px;
+}
+.sidebar {
+  padding: 14px;
+  height: max-content;
+  position: sticky;
+  top: 92px;
+}
+.sideitem {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  border-radius: 11px;
+  color: #687185;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 3px 0;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+.sideitem.active,.sideitem:hover {
+  background: var(--soft);
+  color: var(--brand);
+}
+.sideitem .sym {
+  width: 21px;
+  text-align: center;
+}
+.sidegroup {
+  font-size: 10px;
+  color: #9aa1b1;
+  font-weight: 850;
+  letter-spacing: 1.4px;
+  margin: 18px 12px 7px;
+}
+.maincol {
+  min-width: 0;
+}
+.pagehead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 21px;
+}
+.pagehead p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.tablewrap {
+  overflow: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 660px;
+}
+.table th,.table td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  vertical-align: middle;
+}
+.table th {
+  font-size: 10px;
+  color: #7a8293;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+  background: #fafbfe;
+}
+.table tr:last-child td {
+  border-bottom: 0;
+}
+.tabs {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 19px;
+}
+.tab {
+  border: 0;
+  background: transparent;
+  padding: 11px 14px;
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 12px;
+  border-bottom: 2px solid transparent;
+}
+.tab.active {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+.empty {
+  padding: 42px 18px;
+  text-align: center;
+  color: var(--muted);
+}
+.notice {
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: #f4f2ff;
+  color: #5548bf;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.avatar {
+  width: 41px;
+  height: 41px;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#ded9ff,#f1eaff);
+  color: #5547c6;
+  display: grid;
+  place-items: center;
+  font-weight: 850;
+  flex-shrink: 0;
+}
+.avatar.large {
+  width: 53px;
+  height: 53px;
+  border-radius: 17px;
+  font-size: 18px;
+}
+.jobcard {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.jobmeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.jobfoot {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+.searchbar {
+  display: flex;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 9px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  margin-bottom: 19px;
+}
+.searchbar input,.searchbar select {
+  border: 0;
+  outline: 0;
+  padding: 9px;
+  background: transparent;
+  min-width: 0;
+  flex: 1;
+}
+.searchbar .searchitem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px;
+  flex: 1;
+  min-width: 0;
+}
+.footer {
+  padding: 27px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+.footerinner {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+.modalback {
+  position: fixed;
+  inset: 0;
+  background: #17203380;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.modalback.open {
+  display: flex;
+}
+.modal {
+  width: min(650px,100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 25px 80px #10172c40;
+}
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100;
+  background: #182033;
+  color: #fff;
+  padding: 13px 16px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  display: none;
+  max-width: 340px;
+  font-size: 13px;
+}
+.toast.show {
+  display: block;
+}
+.mobilemenu {
+  display: none;
+}
+.hide {
+  display: none !important;
+}
+.mini {
+  font-size: 11px;
+}
+.progress {
+  height: 7px;
+  border-radius: 99px;
+  background: #eeeff5;
+  overflow: hidden;
+}
+.progress span {
+  height: 100%;
+  display: block;
+  background: linear-gradient(90deg,var(--brand),var(--brand2));
+  border-radius: 99px;
+}
+@media (max-width:900px) {
+  .grid3 {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .sidebarlayout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+    display: flex;
+    overflow: auto;
+    gap: 3px;
+  }
+  .sidegroup {
+    display: none;
+  }
+  .sideitem {
+    white-space: nowrap;
+    width: auto;
+  }
+  .navlinks {
+    display: none;
+  }
+  .mobilemenu {
+    display: inline-flex;
+  }
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width:600px) {
+  .wrap {
+    width: calc(100% - 24px);
+  }
+  .topbar {
+    height: 64px;
+  }
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+  .section {
+    padding: 30px 0;
+  }
+  .sectionhead,.pagehead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .searchbar {
+    flex-direction: column;
+  }
+  .searchbar .btn {
+    width: 100%;
+  }
+  .footerinner {
+    flex-direction: column;
+  }
+  .navright .hide-mobile {
+    display: none;
+  }
+  .sidebar {
+    padding: 7px;
+  }
+  .sideitem {
+    padding: 10px;
+  }
+  .stat .num {
+    font-size: 25px;
+  }
+  .table th,.table td {
+    padding: 12px;
+  }
+}
+.authpage {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+}
+.authvisual {
+  padding: 40px;
+  background: linear-gradient(145deg,#4f42cb,#8c61f5);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+}
+.authvisual .logo span {
+  color: #e8ddff;
+}
+.authvisual h1 {
+  font-size: clamp(34px,4vw,51px);
+  margin-top: 45px;
+}
+.authvisual p {
+  color: #eeebff;
+  line-height: 1.75;
+  max-width: 430px;
+}
+.quote {
+  background: #ffffff1c;
+  border: 1px solid #ffffff35;
+  border-radius: 17px;
+  padding: 19px;
+  max-width: 440px;
+  line-height: 1.6;
+}
+.authmain {
+  display: grid;
+  place-items: center;
+  padding: 30px;
+}
+.authbox {
+  width: min(420px,100%);
+}
+.authbox h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+.authbox>p {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+.checkrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 3px 0 19px;
+}
+.checkrow label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.message {
+  font-size: 13px;
+  margin-top: 12px;
+  color: var(--red);
+  min-height: 18px;
+}
+.authfoot {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 19px;
+}
+@media (max-width:760px) {
+  .authpage {
+    grid-template-columns: 1fr;
+  }
+  .authvisual {
+    display: none;
+  }
+  .authmain {
+    min-height: 100vh;
+    padding: 23px;
+  }
+}
+  </style>
+ </head>
+ <body>
+  <div class="authpage">
+   <aside class="authvisual">
+    <a class="logo" href="index.html">
+     Career
+     <span>
+      Nest
+     </span>
+    </a>
+    <div>
+     <div class="eyebrow" style="color:#e4dcff">
+      WELCOME BACK
+     </div>
+     <h1>
+      Make your next move count.
+     </h1>
+     <p>
+      Your opportunities, applications, and hiring workspace are waiting for you.
+     </p>
+    </div>
+    <div class="quote">
+     &ldquo;A good career move starts with a clear next step.&rdquo;
+     <div class="mini" style="opacity:.8;margin-top:8px">
+      Your CareerNest workspace
+     </div>
+    </div>
+   </aside>
+   <main class="authmain">
+    <form class="authbox" id="loginForm">
+     <a class="logo" href="index.html" style="display:inline-block;margin-bottom:32px">
+      Career
+      <span>
+       Nest
+      </span>
+     </a>
+     <h2>
+      Welcome back
+     </h2>
+     <p>
+      Log in to continue to your account.
+     </p>
+     <div class="field">
+      <label for="email">
+       Email address
+      </label>
+      <input autocomplete="email" id="email" placeholder="you@example.com" required="" type="email"/>
+     </div>
+     <div class="field">
+      <label for="password">
+       Password
+      </label>
+      <input autocomplete="current-password" id="password" placeholder="Enter your password" required="" type="password"/>
+     </div>
+     <div class="checkrow">
+      <label>
+       <input id="showPassword" type="checkbox"/>
+       Show password
+      </label>
+      <a href="#" id="forgotLink">
+       Forgot password?
+      </a>
+     </div>
+     <button class="btn primary" style="width:100%;padding:14px" type="submit">
+      Log in to CareerNest &rarr;
+     </button>
+     <div class="message" id="message" role="status">
+     </div>
+     <div class="authfoot">
+      Don't have an account?
+      <a href="register.html" style="color:var(--brand);font-weight:850">
+       Create one
+      </a>
+     </div>
+     <p class="muted mini" style="text-align:center;line-height:1.5;margin-top:23px">
+      Uses POST /api/auth/login and GET /api/auth/me when connected to the Spring Boot backend.
+     </p>
+    </form>
+   </main>
+  </div>
+  <script>
+   const loginForm=document.getElementById('loginForm'),message=document.getElementById('message');
+document.getElementById('showPassword').addEventListener('change',e=>document.getElementById('password').type=e.target.checked?'text':'password');
+document.getElementById('forgotLink').addEventListener('click',e=>{
+    e.preventDefault();message.textContent='Password reset is not configured yet. Please contact the administrator.';
+}
+);
+loginForm.addEventListener('submit',async e=>{
+    e.preventDefault();message.textContent='';const btn=loginForm.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Signing in…';try{
+        const res=await fetch('/api/auth/login',{
+            method:'POST',headers:{
+                'Content-Type':'application/json'
+            }
+            ,credentials:'same-origin',body:JSON.stringify({
+                email:document.getElementById('email').value.trim(),password:document.getElementById('password').value
+            }
+            )
+        }
+        );const data=await res.json().catch(()=>({
+        }
+        ));if(!res.ok)throw new Error(data.message||data.error||'Login failed. Check your email and password.');const meRes=await fetch('/api/auth/me',{
+            credentials:'same-origin'
+        }
+        );const me=meRes.ok?await meRes.json():data;const role=me.role||me.userRole||data.role||data.userRole;if(role==='RECRUITER')location.href='/recruiter-dashboard.html';else if(role==='JOB_SEEKER')location.href='/dashboard.html';else message.textContent='Login worked, but the account role was not returned. Check /api/auth/me.';
+    } catch(err){
+        message.textContent=err.message||'Unable to log in. Please try again.';
+    } finally{
+        btn.disabled=false;btn.textContent='Log in to CareerNest →';
+    }
+}
+);
+  </script>
+ </body>
+</html>
+

@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   CareerNest | Find your next opportunity
+  </title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <style>
+   :root {
+  --bg: #f6f7fb;
+  --panel: #fff;
+  --text: #172033;
+  --muted: #697386;
+  --line: #e7eaf1;
+  --brand: #6657e8;
+  --brand2: #8d63f6;
+  --soft: #efedff;
+  --green: #16845b;
+  --greenbg: #e7f8ef;
+  --amber: #a76708;
+  --amberbg: #fff4dc;
+  --red: #c33d4b;
+  --redbg: #fff0f1;
+  --shadow: 0 12px 32px rgba(27,35,68,.06);
+  --radius: 18px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,input,select,textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+.wrap {
+  width: min(1180px,calc(100% - 32px));
+  margin: auto;
+}
+.topbar {
+  height: 72px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.logo {
+  font-weight: 850;
+  font-size: 23px;
+  letter-spacing: -.8px;
+}
+.logo span {
+  color: var(--brand);
+}
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  color: #596276;
+  font-size: 14px;
+}
+.navright {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn {
+  border: 0;
+  border-radius: 11px;
+  padding: 11px 15px;
+  font-weight: 750;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: .18s;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.primary {
+  background: linear-gradient(135deg,var(--brand),var(--brand2));
+  color: #fff;
+  box-shadow: 0 8px 18px #6657e81f;
+}
+.secondary {
+  background: var(--soft);
+  color: var(--brand);
+}
+.outline {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.danger {
+  background: var(--redbg);
+  color: var(--red);
+}
+.ghost {
+  background: transparent;
+  color: var(--muted);
+}
+.small {
+  padding: 8px 10px;
+  font-size: 12px;
+  border-radius: 9px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.muted {
+  color: var(--muted);
+}
+.eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 850;
+  color: var(--brand);
+}
+h1,h2,h3,p {
+  margin-top: 0;
+}
+h1 {
+  font-size: clamp(32px,4vw,53px);
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+  margin-bottom: 17px;
+}
+h2 {
+  font-size: 25px;
+  letter-spacing: -.7px;
+  margin-bottom: 8px;
+}
+h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+.section {
+  padding: 42px 0;
+}
+.sectionhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.sectionhead p {
+  margin: 0;
+  color: var(--muted);
+}
+.grid {
+  display: grid;
+  gap: 18px;
+}
+.grid3 {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.grid2 {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.field {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.field label {
+  font-size: 12px;
+  font-weight: 750;
+  color: #465066;
+}
+.field input,.field select,.field textarea {
+  width: 100%;
+  border: 1px solid #dfe3ed;
+  background: #fff;
+  border-radius: 11px;
+  padding: 12px 13px;
+  outline: none;
+  color: var(--text);
+}
+.field input:focus,.field select:focus,.field textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px #6657e81a;
+}
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+.green {
+  background: var(--greenbg);
+  color: var(--green);
+}
+.amber {
+  background: var(--amberbg);
+  color: var(--amber);
+}
+.red {
+  background: var(--redbg);
+  color: var(--red);
+}
+.purple {
+  background: var(--soft);
+  color: var(--brand);
+}
+.gray {
+  background: #f0f2f6;
+  color: #667085;
+}
+.iconbox {
+  height: 43px;
+  width: 43px;
+  border-radius: 13px;
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+  color: var(--brand);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.stat {
+  padding: 19px;
+}
+.stat .num {
+  font-size: 29px;
+  font-weight: 850;
+  letter-spacing: -1px;
+  margin: 9px 0 3px;
+}
+.stat .label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.sidebarlayout {
+  display: grid;
+  grid-template-columns: 225px minmax(0,1fr);
+  gap: 23px;
+  padding: 27px 0 48px;
+}
+.sidebar {
+  padding: 14px;
+  height: max-content;
+  position: sticky;
+  top: 92px;
+}
+.sideitem {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  border-radius: 11px;
+  color: #687185;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 3px 0;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+.sideitem.active,.sideitem:hover {
+  background: var(--soft);
+  color: var(--brand);
+}
+.sideitem .sym {
+  width: 21px;
+  text-align: center;
+}
+.sidegroup {
+  font-size: 10px;
+  color: #9aa1b1;
+  font-weight: 850;
+  letter-spacing: 1.4px;
+  margin: 18px 12px 7px;
+}
+.maincol {
+  min-width: 0;
+}
+.pagehead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 21px;
+}
+.pagehead p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.tablewrap {
+  overflow: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 660px;
+}
+.table th,.table td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  vertical-align: middle;
+}
+.table th {
+  font-size: 10px;
+  color: #7a8293;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+  background: #fafbfe;
+}
+.table tr:last-child td {
+  border-bottom: 0;
+}
+.tabs {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 19px;
+}
+.tab {
+  border: 0;
+  background: transparent;
+  padding: 11px 14px;
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 12px;
+  border-bottom: 2px solid transparent;
+}
+.tab.active {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+.empty {
+  padding: 42px 18px;
+  text-align: center;
+  color: var(--muted);
+}
+.notice {
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: #f4f2ff;
+  color: #5548bf;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.avatar {
+  width: 41px;
+  height: 41px;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#ded9ff,#f1eaff);
+  color: #5547c6;
+  display: grid;
+  place-items: center;
+  font-weight: 850;
+  flex-shrink: 0;
+}
+.avatar.large {
+  width: 53px;
+  height: 53px;
+  border-radius: 17px;
+  font-size: 18px;
+}
+.jobcard {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.jobmeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.jobfoot {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+.searchbar {
+  display: flex;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 9px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  margin-bottom: 19px;
+}
+.searchbar input,.searchbar select {
+  border: 0;
+  outline: 0;
+  padding: 9px;
+  background: transparent;
+  min-width: 0;
+  flex: 1;
+}
+.searchbar .searchitem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px;
+  flex: 1;
+  min-width: 0;
+}
+.footer {
+  padding: 27px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+.footerinner {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+.modalback {
+  position: fixed;
+  inset: 0;
+  background: #17203380;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.modalback.open {
+  display: flex;
+}
+.modal {
+  width: min(650px,100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 25px 80px #10172c40;
+}
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100;
+  background: #182033;
+  color: #fff;
+  padding: 13px 16px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  display: none;
+  max-width: 340px;
+  font-size: 13px;
+}
+.toast.show {
+  display: block;
+}
+.mobilemenu {
+  display: none;
+}
+.hide {
+  display: none !important;
+}
+.mini {
+  font-size: 11px;
+}
+.progress {
+  height: 7px;
+  border-radius: 99px;
+  background: #eeeff5;
+  overflow: hidden;
+}
+.progress span {
+  height: 100%;
+  display: block;
+  background: linear-gradient(90deg,var(--brand),var(--brand2));
+  border-radius: 99px;
+}
+@media (max-width:900px) {
+  .grid3 {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .sidebarlayout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+    display: flex;
+    overflow: auto;
+    gap: 3px;
+  }
+  .sidegroup {
+    display: none;
+  }
+  .sideitem {
+    white-space: nowrap;
+    width: auto;
+  }
+  .navlinks {
+    display: none;
+  }
+  .mobilemenu {
+    display: inline-flex;
+  }
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width:600px) {
+  .wrap {
+    width: calc(100% - 24px);
+  }
+  .topbar {
+    height: 64px;
+  }
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+  .section {
+    padding: 30px 0;
+  }
+  .sectionhead,.pagehead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .searchbar {
+    flex-direction: column;
+  }
+  .searchbar .btn {
+    width: 100%;
+  }
+  .footerinner {
+    flex-direction: column;
+  }
+  .navright .hide-mobile {
+    display: none;
+  }
+  .sidebar {
+    padding: 7px;
+  }
+  .sideitem {
+    padding: 10px;
+  }
+  .stat .num {
+    font-size: 25px;
+  }
+  .table th,.table td {
+    padding: 12px;
+  }
+}
+.hero {
+  padding: 78px 0 60px;
+  background: radial-gradient(circle at 80% 15%,#e7e2ff 0,transparent 30%),linear-gradient(135deg,#fbfaff,#f4f3ff);
+}
+.herogrid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 42px;
+}
+.hero p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 570px;
+}
+.heroactions {
+  display: flex;
+  gap: 11px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.preview {
+  padding: 22px;
+  transform: rotate(1deg);
+}
+.previewjob {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.previewjob:last-child {
+  border: 0;
+}
+.floatbadge {
+  position: absolute;
+  right: -7px;
+  top: -15px;
+  background: #fff;
+  padding: 12px 14px;
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+  font-size: 11px;
+  font-weight: 850;
+}
+.feature {
+  padding: 23px;
+}
+.feature p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+}
+.feature .iconbox {
+  margin-bottom: 15px;
+}
+.cta {
+  padding: 35px;
+  background: linear-gradient(120deg,#5c4de0,#8962f3);
+  border-radius: 22px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+.cta p {
+  color: #eeeaff;
+  margin: 8px 0 0;
+}
+.cta .btn {
+  background: #fff;
+  color: var(--brand);
+  white-space: nowrap;
+}
+@media (max-width:800px) {
+  .herogrid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding: 48px 0;
+  }
+  .cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+  </style>
+ </head>
+ <body>
+  <header class="topbar">
+   <div class="wrap nav">
+    <a class="logo" href="index.html">
+     Career
+     <span>
+      Nest
+     </span>
+    </a>
+    <nav class="navlinks">
+     <a href="#features">
+      Features
+     </a>
+     <a href="#seekers">
+      For Job Seekers
+     </a>
+     <a href="#recruiters">
+      For Recruiters
+     </a>
+    </nav>
+    <div class="navright">
+     <a class="btn ghost hide-mobile" href="login.html">
+      Log in
+     </a>
+     <a class="btn primary" href="register.html">
+      Get started &nearrow;
+     </a>
+    </div>
+   </div>
+  </header>
+  <main>
+   <section class="hero">
+    <div class="wrap herogrid">
+     <div>
+      <div class="eyebrow">
+       Your next chapter starts here
+      </div>
+      <h1>
+       Find work that fits
+       <span style="color:var(--brand)">
+        your future.
+       </span>
+      </h1>
+      <p>
+       Discover opportunities, connect with great teams, and keep your job search organized &mdash; all in one place.
+      </p>
+      <div class="heroactions">
+       <a class="btn primary" href="register.html">
+        Explore opportunities &nearrow;
+       </a>
+       <a class="btn outline" href="register.html?role=RECRUITER">
+        Hire talented people
+       </a>
+      </div>
+      <div class="muted mini">
+       &checkmark; Apply to jobs &nbsp; &checkmark; Track progress &nbsp; &checkmark; Manage hiring
+      </div>
+     </div>
+     <div style="position:relative">
+      <div class="floatbadge">
+       ✦ Your career, in motion
+      </div>
+      <div class="card preview">
+       <div class="eyebrow">
+        Opportunity preview
+       </div>
+       <h3 style="margin-top:9px">
+        Roles worth exploring
+       </h3>
+       <div class="previewjob">
+        <div class="avatar">
+         J
+        </div>
+        <div style="flex:1">
+         <b>
+          Java Backend Developer
+         </b>
+         <div class="muted mini" style="margin-top:4px">
+          Technology &middot; Hybrid
+         </div>
+        </div>
+        <span class="pill purple">
+         Full-time
+        </span>
+       </div>
+       <div class="previewjob">
+        <div class="avatar" style="background:#e2f8ec;color:#16845b">
+         D
+        </div>
+        <div style="flex:1">
+         <b>
+          Data Analyst
+         </b>
+         <div class="muted mini" style="margin-top:4px">
+          Analytics &middot; Remote
+         </div>
+        </div>
+        <span class="pill green">
+         New
+        </span>
+       </div>
+       <div class="previewjob">
+        <div class="avatar" style="background:#fff0d9;color:#a76708">
+         F
+        </div>
+        <div style="flex:1">
+         <b>
+          Frontend Developer
+         </b>
+         <div class="muted mini" style="margin-top:4px">
+          Product &middot; On-site
+         </div>
+        </div>
+        <span class="pill gray">
+         Popular
+        </span>
+       </div>
+       <div class="notice" style="margin-top:13px">
+        Illustrative preview &mdash; connect your backend to show live job listings.
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="section" id="features">
+    <div class="wrap">
+     <div class="sectionhead">
+      <div>
+       <div class="eyebrow">
+        Built for forward motion
+       </div>
+       <h2>
+        Everything in one workspace
+       </h2>
+       <p>
+        Less tab switching. More progress.
+       </p>
+      </div>
+     </div>
+     <div class="grid grid3">
+      <article class="card feature">
+       <div class="iconbox">
+        &telrec;
+       </div>
+       <h3>
+        Discover opportunities
+       </h3>
+       <p>
+        Find jobs by title, company, location and salary range.
+       </p>
+      </article>
+      <article class="card feature">
+       <div class="iconbox">
+        ▤
+       </div>
+       <h3>
+        Track every application
+       </h3>
+       <p>
+        Keep pending, accepted and rejected decisions in one place.
+       </p>
+      </article>
+      <article class="card feature">
+       <div class="iconbox">
+        ♙
+       </div>
+       <h3>
+        Manage your hiring
+       </h3>
+       <p>
+        Post jobs, review candidates and manage roles you own.
+       </p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="section" id="seekers">
+    <div class="wrap grid grid2">
+     <article class="card feature">
+      <div class="eyebrow">
+       FOR JOB SEEKERS
+      </div>
+      <h2 style="margin-top:10px">
+       Your search, organized.
+      </h2>
+      <p>
+       Browse roles, save interesting opportunities, apply, and follow the status of every application from your dashboard.
+      </p>
+      <a class="btn secondary" href="register.html" style="margin-top:18px">
+       Create seeker account &rarr;
+      </a>
+     </article>
+     <article class="card feature" id="recruiters">
+      <div class="eyebrow">
+       FOR RECRUITERS
+      </div>
+      <h2 style="margin-top:10px">
+       Your hiring, in control.
+      </h2>
+      <p>
+       Manage your own job listings, review applicants for those roles, and make candidate decisions from one workspace.
+      </p>
+      <a class="btn secondary" href="register.html?role=RECRUITER" style="margin-top:18px">
+       Create recruiter account &rarr;
+      </a>
+     </article>
+    </div>
+   </section>
+   <section class="section">
+    <div class="wrap">
+     <div class="cta">
+      <div>
+       <h2 style="margin:0">
+        Ready for your next step?
+       </h2>
+       <p>
+        Create your CareerNest account and get started.
+       </p>
+      </div>
+      <a class="btn" href="register.html">
+       Join CareerNest &nearrow;
+      </a>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="footer">
+   <div class="wrap footerinner">
+    <a class="logo" href="index.html">
+     Career
+     <span>
+      Nest
+     </span>
+    </a>
+    <span>
+     &copy;
+     <span id="year">
+     </span>
+     CareerNest &middot; Find your next step.
+    </span>
+   </div>
+  </footer>
+  <script>
+   document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+ </body>
+</html>
+
